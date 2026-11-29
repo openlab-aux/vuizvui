@@ -147,7 +147,7 @@ in {
       grex
       grim
       gurk-rs
-      handlr
+      handlr-regex
       hcloud
       hdparm
       hexedit
