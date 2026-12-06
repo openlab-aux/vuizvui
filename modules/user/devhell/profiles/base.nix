@@ -181,6 +181,9 @@ in {
       fontconfig = {
         enable = true;
         useEmbeddedBitmaps = true;
+        defaultFonts = {
+          monospace = [ "DejaVuSansM Nerd Font Mono" ];
+        };
       };
       enableGhostscriptFonts = true;
       packages = with pkgs; [
