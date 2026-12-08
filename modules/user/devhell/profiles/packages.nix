@@ -215,7 +215,7 @@ in {
       notmuch
       ntfs3g
       ntfsprogs
-      nvtopPackages.amd
+      nvtop
       oculante
       onefetch
       oneshot
