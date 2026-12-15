@@ -677,7 +677,13 @@ let
           call matchdelete(m.id)
         endif
       endfor
+      set nowrap
+      set textwidth=0
+      map <S-Up> <Nop>
+      map <S-Down> <Nop>
     endfun
+
+    command AAMode call AAMode()
 
     command DiffOrig vert new | set bt=nofile | r # | 0d_ | diffthis
       \ | wincmd p | diffthis
