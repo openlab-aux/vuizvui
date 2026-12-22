@@ -1,22 +1,22 @@
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 7118ea75..c6f58e35 100644
+index c0df64ea..c7d12b4b 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -237,6 +237,7 @@ endif()
+@@ -377,6 +377,7 @@ endif()
  set(RESOURCES
      ${PROJECT_SOURCE_DIR}/psi.qrc
      ${ICONSETSQRC_OUTPUT_FILE}
 +    ${QDARKSTYLE_PATH}/qdarkstyle/dark/darkstyle.qrc
  )
- qt5_add_resources(QRC_SOURCES ${RESOURCES})
  
+ Qt_add_resources(QRC_SOURCES ${RESOURCES})
 diff --git a/src/main.cpp b/src/main.cpp
-index b45fbab0..1cbead4a 100644
+index cbe8db2f..7de01b66 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
-@@ -532,6 +532,15 @@ PSI_EXPORT_FUNC int main(int argc, char *argv[])
-     QCoreApplication::addLibraryPath(appPath);
- # endif
+@@ -568,6 +568,15 @@ PSI_EXPORT_FUNC int main(int argc, char *argv[])
+     XInitThreads();
+ #endif
      PsiApplication app(argc, argv);
 +
 +    QFile darkstyle(":qdarkstyle/dark/darkstyle.qss");
@@ -27,6 +27,6 @@ index b45fbab0..1cbead4a 100644
 +        QTextStream ts(&darkstyle);
 +        app.setStyleSheet(ts.readAll());
 +    }
-     QApplication::setApplicationName(ApplicationInfo::name());
-     QApplication::addLibraryPath(ApplicationInfo::resourcesDir());
-     QApplication::addLibraryPath(ApplicationInfo::homeDir(ApplicationInfo::DataLocation));
+ #ifdef PSI_WINDOWS_AUTO_UPDATE
+     WindowsShellWindowIdentity shellIdentity(PsiUpdate::join(install.root, L"PsiLauncher.exe"));
+     if (!install.root.empty())

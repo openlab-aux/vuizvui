@@ -1,8 +1,7 @@
-{ stdenv, lib, fetchFromGitHub, cmake, makeWrapper
-, hunspell, libgcrypt, libgpg-error, libidn, libomemo-c, libotr
-, libsignal-protocol-c, html-tidy, qt6, qt6Packages
+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, cyrus_sasl
+, hunspell, libomemo-c, libxscrnsaver, protobufc, qt6
 
-, replaceVars
+, replaceVarsWith
 
 , jid ? "something@example.org"
 , resource ? "psi-aszlig"
@@ -30,31 +29,71 @@ let
     nativeBuildInputs = [ cmake ];
   };
 
-in stdenv.mkDerivation rec {
-  name = "psi-${version}";
-  version = "2.0git20250412aszlig";
+  jdns = stdenv.mkDerivation (finalAttrs: {
+    pname = "jdns";
+    version = "3.1.4";
+
+    src = fetchFromGitHub {
+      owner = "psi-im";
+      repo = "jdns";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-6NYbLVzOuctZ75mYMU0xUFp5+Y40ma40+VqwSTvpu9g";
+    };
+
+    cmakeFlags = [
+      "-DBIN_INSTALL_DIR=${placeholder "out"}/bin"
+      "-DINCLUDE_INSTALL_DIR=${placeholder "out"}/include"
+    ];
+    nativeBuildInputs = [ cmake ];
+    buildInputs = [ qt6.qtbase ];
+    dontWrapQtApps = true;
+  });
+
+  qca3 = stdenv.mkDerivation (finalAttrs: {
+    pname = "qca";
+    version = "3.5.3";
+
+    src = fetchFromGitHub {
+      owner = "psi-im";
+      repo = "qca";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-5CGMfm+cy6Wu/VyzL7fY93udVByCQeVtCCxPfIV6RyE";
+    };
+
+    nativeBuildInputs = [ cmake ];
+    buildInputs = [ qt6.qtbase cyrus_sasl ];
+    cmakeFlags = [ "-Dqca_CERTSTORE=/etc/ssl/certs/ca-certificates.crt" ];
+    dontWrapQtApps = true;
+  });
+
+in stdenv.mkDerivation (finalAttrs: {
+  pname = "psi";
+  version = "2.0git20261222aszlig";
 
   src = fetchFromGitHub {
     owner = "psi-im";
     repo = "psi";
-    rev = "e2d4ec018bd09792c795248c1fa608c73d1023f7";
-    hash = "sha256-dT/ltOsdw6oaPboa5z/Nb6eoxf6rEVAz8smf3eX4w74";
+    rev = "6bcdb9522e50b3415dd1c4d5a5e88f11caf6858e";
+    hash = "sha256-Kxht3csmnQOgwKQMV6xEMkXZFsCtJWDGlXy+IQeDFJk";
     fetchSubmodules = true;
   };
 
   plugins = fetchFromGitHub {
     owner = "psi-im";
     repo = "plugins";
-    rev = "778a4a79ed57cd08c6b45143fca50ba138e52ff0";
-    hash = "sha256-MMYE/MIfNfLGEwvoLwZ9embAxxPmWDvQyUYVMvfoPEw";
+    rev = "313d762571f8a1b23a0581039593858711d4a6cd";
+    hash = "sha256-ywvriLHBx7GCIjQ+mC4mezcsv086glDnb2v2nv1HIW0";
   };
 
   patches = [
-    ./disable-xep-0232.patch
     ./darkstyle.patch
     ./keep-urgency-hint.patch
-    (replaceVars ./config.patch {
-      inherit jid resource;
+    (replaceVarsWith {
+      name = "config.patch";
+      src = ./config.patch.in;
+      replacements = {
+        inherit jid resource;
+      };
     })
   ];
 
@@ -63,25 +102,14 @@ in stdenv.mkDerivation rec {
   '';
 
   cmakeFlags = [
-    "-DENABLE_PLUGINS=ON" "-DUSE_KEYCHAIN=OFF" "-DPSI_VERSION=${version}"
+    "-DENABLE_PLUGINS=ON" "-DUSE_KEYCHAIN=OFF"
+    "-DPSI_VERSION=${finalAttrs.version}"
     "-DUSE_QT6=ON" "-DQDARKSTYLE_PATH=${qdarkstyle}"
   ];
 
-  enableParallelBuilding = true;
-  nativeBuildInputs = [ cmake makeWrapper qt6.wrapQtAppsHook ];
+  nativeBuildInputs = [ cmake pkg-config qt6.wrapQtAppsHook ];
   buildInputs = [
-    html-tidy
-    hunspell
-    libgcrypt
-    libgpg-error
-    libidn
-    libomemo-c
-    libotr
-    qt6Packages.qca
-    libsignal-protocol-c
-    usrsctp
-    qt6.qtbase
-    qt6.qtmultimedia
-    qt6.qtwebengine
+    hunspell jdns libomemo-c libxscrnsaver protobufc qca3 usrsctp
+    qt6.qtbase qt6.qtmultimedia
   ];
-}
+})
