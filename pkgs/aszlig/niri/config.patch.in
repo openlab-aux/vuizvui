@@ -106,7 +106,7 @@ index 329b7669..287706e2 100644
  
      fn create<'a>(path: &'a Path, created_at: &mut Option<&'a Path>) -> miette::Result<()> {
 diff --git a/resources/default-config.kdl b/resources/default-config.kdl
-index ccad1ac2..770d33e3 100644
+index ccad1ac2..8ddbb911 100644
 --- a/resources/default-config.kdl
 +++ b/resources/default-config.kdl
 @@ -13,16 +13,16 @@ input {
@@ -434,7 +434,7 @@ index ccad1ac2..770d33e3 100644
  
      // You can bind mouse wheel scroll ticks using the following syntax.
      // These binds will change direction based on the natural-scroll setting.
-@@ -523,21 +558,27 @@ binds {
+@@ -523,21 +558,29 @@ binds {
      Mod+7 { focus-workspace 7; }
      Mod+8 { focus-workspace 8; }
      Mod+9 { focus-workspace 9; }
@@ -447,6 +447,7 @@ index ccad1ac2..770d33e3 100644
 -    Mod+Ctrl+7 { move-column-to-workspace 7; }
 -    Mod+Ctrl+8 { move-column-to-workspace 8; }
 -    Mod+Ctrl+9 { move-column-to-workspace 9; }
++    Mod+0 { focus-workspace 10; }
 +    Mod+Shift+1 { move-column-to-workspace focus=false 1; }
 +    Mod+Shift+2 { move-column-to-workspace focus=false 2; }
 +    Mod+Shift+3 { move-column-to-workspace focus=false 3; }
@@ -456,6 +457,7 @@ index ccad1ac2..770d33e3 100644
 +    Mod+Shift+7 { move-column-to-workspace focus=false 7; }
 +    Mod+Shift+8 { move-column-to-workspace focus=false 8; }
 +    Mod+Shift+9 { move-column-to-workspace focus=false 9; }
++    Mod+Shift+0 { move-column-to-workspace focus=false 10; }
 +
 +    Mod+I { focus-workspace "IM"; }
 +    Mod+Shift+I { move-column-to-workspace "IM"; }
@@ -472,7 +474,7 @@ index ccad1ac2..770d33e3 100644
  
      // The following binds move the focused window in and out of a column.
      // If the window is alone, they will consume it into the nearby column to the side.
-@@ -559,13 +600,8 @@ binds {
+@@ -559,13 +602,8 @@ binds {
      Mod+Ctrl+R { reset-window-height; }
  
      Mod+F { maximize-column; }
@@ -488,7 +490,7 @@ index ccad1ac2..770d33e3 100644
  
      // Expand the focused column to space not taken up by other fully visible columns.
      // Makes the column "fill the rest of the space".
-@@ -592,13 +628,13 @@ binds {
+@@ -592,13 +630,13 @@ binds {
      Mod+Shift+Equal { set-window-height "+10%"; }
  
      // Move the focused window between the floating and the tiling layout.
@@ -505,7 +507,7 @@ index ccad1ac2..770d33e3 100644
  
      // Actions to switch layouts.
      // Note: if you uncomment these, make sure you do NOT have
-@@ -623,7 +659,7 @@ binds {
+@@ -623,7 +661,7 @@ binds {
      Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
  
      // The quit action will show a confirmation dialog to avoid accidental exits.
