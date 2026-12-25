@@ -1,7 +1,7 @@
 pkgs: with pkgs; [
   vuizvui.aszlig.aacolorize
   aqbanking
-  erlang
+  beamPackages.erlang
   fbida
   gimp
   gwenhywfar
