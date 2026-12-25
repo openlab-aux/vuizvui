@@ -54,6 +54,7 @@ pkgs: with pkgs; [
   openssl
   p7zip
   pavucontrol
+  perf
   pv
   python3
   python3Packages.hetzner

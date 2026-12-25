@@ -17,7 +17,6 @@ in {
     boot.kernel.sysctl."kernel.sysrq" = 20;
 
     environment.systemPackages = [
-      config.boot.kernelPackages.perf
       (pkgs.vuizvui.aszlig.psi.override {
         jid = "aszlig@aszlig.net";
         resource = config.networking.hostName;
