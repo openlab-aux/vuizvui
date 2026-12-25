@@ -4,6 +4,8 @@
 , realName ? "aszlig"
 , gopassEntry ? "misc/mailfresser"
 , htmlTrolling ? true
+, statusFgColor ? "brightgreen"
+, statusBgColor ? "blue"
 }:
 
 let
@@ -113,7 +115,7 @@ let
     color markers   brightred black
     color quoted    green black
     color signature cyan black
-    color status    brightgreen blue
+    color status    ${statusFgColor} ${statusBgColor}
     color tilde     blue black
     color tree      red black
 

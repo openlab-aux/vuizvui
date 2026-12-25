@@ -44,6 +44,8 @@ pkgs: with pkgs; [
     programName = "tdf-mutt";
     gopassEntry = "tdf/mail";
     htmlTrolling = false;
+    statusFgColor = "black";
+    statusBgColor = "green";
   })
   ncdu
   nix-prefetch-scripts
