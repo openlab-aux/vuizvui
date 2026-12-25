@@ -55,6 +55,7 @@ let
     realname = realName;
     envelope_from = true;
 
+    beep = false;
     move = false;
     copy = true;
     mark_old = false;
