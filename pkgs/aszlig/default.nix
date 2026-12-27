@@ -7,7 +7,6 @@
   anyrun = callPackage ./anyrun { inherit anyrun; };
   firefox = callPackage ./firefox { };
   git-detach = callPackage ./git-detach { };
-  gopass = callPackage ./gopass { inherit gopass; };
   ironbar = callPackage ./ironbar { inherit ironbar; };
   kitty = callPackage ./kitty { inherit kitty; };
   lockdev = callPackage ./lockdev { };
