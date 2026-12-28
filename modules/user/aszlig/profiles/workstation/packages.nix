@@ -23,6 +23,7 @@ pkgs: with pkgs; [
   mesa-demos
   gnumake
   gnupg1compat
+  gopass
   hexedit
   hledger
   hledger-ui
