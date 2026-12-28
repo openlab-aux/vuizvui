@@ -680,7 +680,9 @@ let
       set nowrap
       set textwidth=0
       map <S-Up> <Nop>
+      imap <S-Up> <Nop>
       map <S-Down> <Nop>
+      imap <S-Down> <Nop>
     endfun
 
     command AAMode call AAMode()
